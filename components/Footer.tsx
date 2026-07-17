@@ -5,10 +5,10 @@ const COLUMNS = [
   {
     title: "Producto",
     links: [
-      { label: "Monitorización", href: "/monitorizacion" },
+      { label: "Gobernanza de catálogo", href: "/monitorizacion" },
       { label: "Protección de marca", href: "/proteccion-de-marca" },
       { label: "Industrias", href: "/industrias" },
-      { label: "Repricing dinámico", href: "/repricing-dinamico" },
+      { label: "Doble Motor de Matching", href: "/repricing-dinamico" },
     ],
   },
   {
@@ -33,8 +33,8 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <Logo />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-              Inteligencia de precios y protección de marca en tiempo real. Toma
-              decisiones de pricing basadas en datos, no en suposiciones.
+              Gobernanza de catálogo e inteligencia de canal para operadores avanzados
+              de marketplaces en LATAM. Conciliá tu ERP con el mercado y decidí con criterio.
             </p>
             <div className="mt-6 flex gap-3">
               {SOCIALS.map(({ icon: Icon, label, href }) => (
@@ -77,7 +77,7 @@ export default function Footer() {
           <p className="text-sm text-slate-500">
             © {new Date().getFullYear()} MetricFlow. Todos los derechos reservados.
           </p>
-          <p className="text-sm text-slate-500">Hecho con precisión y datos.</p>
+          <p className="text-sm text-slate-500">Hecho con precisión y criterio.</p>
         </div>
       </div>
     </footer>

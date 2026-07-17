@@ -1,7 +1,7 @@
 import { TrendingUp, ArrowRight, Check } from "lucide-react";
 import Button from "./Button";
 
-const PERKS = ["Sin compromiso", "Configuración gratuita", "Soporte 24/7"];
+const PERKS = ["Sin compromiso", "Análisis inicial gratuito", "Para +1.500 SKUs"];
 
 export default function CTA() {
   return (
@@ -18,11 +18,12 @@ export default function CTA() {
             <TrendingUp className="h-10 w-10 text-canvas" />
           </div>
           <h2 className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-            ¿Listo para tomar el control de tu estrategia de precios?
+            ¿Tu ERP y tu marketplace dicen lo mismo?
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">
-            Cobertura masiva, histórico de precios y benchmarking por canal. Solicita una
-            demo personalizada y descubre cómo MetricFlow puede transformar tu negocio.
+            Probablemente no. El Doble Motor de Matching concilia tu catálogo real contra
+            tu ERP y contra el mercado. Solicitá un análisis de catálogo sin costo y
+            descubrí qué está pasando.
           </p>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -31,11 +32,11 @@ export default function CTA() {
               size="lg"
               className="bg-canvas text-white shadow-2xl hover:bg-canvas-soft"
             >
-              Solicitar demo
+              Ver mi catálogo real
               <ArrowRight size={18} />
             </Button>
             <Button href="/#contact" variant="ghost" size="lg" className="border-white/40 text-white">
-              Hablar con ventas
+              Hablar con el equipo
             </Button>
           </div>
 

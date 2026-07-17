@@ -6,21 +6,21 @@ type Pillar = { icon: LucideIcon; title: string; description: string };
 const PILLARS: Pillar[] = [
   {
     icon: Shield,
-    title: "Monitoreo de vendedores",
+    title: "Identificación de vendedores",
     description:
-      "Identifica y rastrea todos los vendedores de tus productos, autorizados y no autorizados.",
+      "Mapeá todos los que operan tu marca en el mercado: autorizados, grises y no autorizados, con datos de precio y condición.",
   },
   {
     icon: TriangleAlert,
-    title: "Detección de MAP",
+    title: "Detección de violaciones de PVP",
     description:
-      "Detecta violaciones de Precio Mínimo Anunciado (MAP) en tiempo real y toma acción inmediata.",
+      "Detectá incumplimientos de Precio de Venta Público en tiempo real, antes de que erosionen tu margen o dañen tu red.",
   },
   {
     icon: Eye,
-    title: "Visibilidad total del mercado",
+    title: "Visibilidad total de canal",
     description:
-      "Acceso a precios, descuentos, estado de publicaciones, nombre e ID de vendedores y tiendas.",
+      "Precios, descuentos, estado de publicaciones, nombre e ID de vendedor: todo lo que necesitás para actuar.",
   },
 ];
 
@@ -28,17 +28,17 @@ const USE_CASES = [
   {
     title: "Control de distribución",
     description:
-      "Asegura que solo distribuidores autorizados vendan tus productos y mantén el control de tu red de ventas.",
+      "Asegurate de que solo distribuidores autorizados vendan tu marca y mantengan las condiciones de canal acordadas.",
   },
   {
     title: "Protección de márgenes",
     description:
-      "Evita guerras de precios destructivas y mantén la rentabilidad de tu marca en el mercado.",
+      "Detectá guerras de precio antes de que sean destructivas. Reaccioná con criterio, no cuando el daño ya está hecho.",
   },
   {
     title: "Reputación de marca",
     description:
-      "Mantén la percepción de calidad y prestigio evitando ventas en canales no autorizados.",
+      "Evitá que tu marca aparezca en canales no autorizados o con condiciones que contradigan tu posicionamiento.",
   },
 ];
 
@@ -54,14 +54,16 @@ export default function Protection() {
         {/* Pilares */}
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-300">
-            Protección de marca
+            Control de marca hacia afuera
           </span>
           <h2 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Tu reputación es <span className="text-gradient">valiosa</span>
+            Quién vende tu marca también{" "}
+            <span className="text-gradient">es tu catálogo</span>
           </h2>
           <p className="mt-4 max-w-xl text-lg text-slate-400">
-            Protege tu marca de vendedores no autorizados, violaciones de precios y
-            distribuidores que no cumplen con tus políticas comerciales.
+            Gobernanza de catálogo hacia adentro —matching, stock, precio— y control de
+            marca hacia afuera —quién la vende y en qué condiciones— son dos caras de
+            la misma promesa.
           </p>
 
           <div className="mt-8 space-y-6">
@@ -82,7 +84,7 @@ export default function Protection() {
         {/* Casos de uso */}
         <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-electric-600/90 to-brand-600/80 p-8 lg:p-10">
           <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
-          <h3 className="relative mb-6 text-2xl font-bold text-white">Casos de uso</h3>
+          <h3 className="relative mb-6 text-2xl font-bold text-white">Cómo se aplica</h3>
           <div className="relative space-y-4">
             {USE_CASES.map((uc, i) => (
               <div

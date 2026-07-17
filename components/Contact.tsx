@@ -30,9 +30,9 @@ export default function Contact() {
 
       <div className="mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow="Contacto"
-          title="Envíanos un mensaje"
-          description="¿Tienes preguntas? Nuestro equipo está listo para ayudarte. Completa el formulario y nos pondremos en contacto contigo."
+          eyebrow="Análisis de catálogo"
+          title="Ver tu catálogo real"
+          description="El primer paso no es una demo de funciones. Es un análisis de tu catálogo real: qué está pasando entre tu ERP y el mercado hoy. Sin costo, sin compromiso."
           className="mb-16"
         />
 
@@ -61,8 +61,9 @@ export default function Contact() {
             })}
             <div className="glass rounded-2xl p-6">
               <p className="text-sm leading-relaxed text-slate-400">
-                Respondemos en menos de 24 horas hábiles. Agenda una demo y recibe un
-                diagnóstico inicial de tu catálogo sin costo.
+                Respondemos en menos de 24 horas hábiles. Cuantos más SKUs activos
+              tengas, más útil es el análisis. Solo trabajamos con operadores de
+              +1.500 SKUs.
               </p>
             </div>
           </div>
@@ -119,11 +120,11 @@ export default function Contact() {
                     rows={4}
                     required
                     className={`${FIELD} resize-none`}
-                    placeholder="Cuéntanos sobre tu industria y qué necesitas monitorear…"
+                    placeholder="Contanos cuántos SKUs activos tenés, en qué plataformas operás y qué problema querés resolver primero."
                   />
                 </div>
                 <Button type="submit" size="lg" className="mt-2 w-full">
-                  Enviar mensaje
+                  Solicitar análisis de catálogo
                   <Send size={18} />
                 </Button>
               </form>

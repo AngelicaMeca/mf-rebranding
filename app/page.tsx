@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
+import Hero, { HeroClients } from "@/components/Hero";
 import Features from "@/components/Features";
 import Industries from "@/components/Industries";
 import Protection from "@/components/Protection";
@@ -14,6 +14,7 @@ export default function HomePage() {
       <Navbar />
       <main className="relative min-h-screen">
         <Hero />
+        <HeroClients />
         <Features />
         <Industries />
         <Protection />

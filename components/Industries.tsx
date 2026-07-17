@@ -22,73 +22,73 @@ const INDUSTRIES: Industry[] = [
     icon: SatelliteDish,
     name: "Telco",
     sub: "Telecomunicaciones",
-    info: "Monitoreo de planes y equipos en marketplaces y tiendas oficiales.",
+    info: "Conciliación de planes y equipos entre ERP y marketplace. Control de SKUs con alta rotación de variantes.",
   },
   {
     icon: Smartphone,
     name: "Tecnología",
     sub: "Tec. en general",
-    info: "Precios y stock de productos tech en Mercado Libre y e-commerce.",
+    info: "Matching de productos tech con múltiples distribuidores y control de Buy Box por SKU interno.",
   },
   {
     icon: CarFront,
     name: "Automotriz",
     sub: "Autos y motos",
-    info: "Repuestos y vehículos: precios y detección de sellers no autorizados.",
+    info: "Conciliación de repuestos y vehículos: identificación de idénticos y detección de vendedores no autorizados.",
   },
   {
     icon: MonitorPlay,
     name: "Electrónica",
     sub: "Electrónica de consumo",
-    info: "Comparativa de precios y promociones en electrónica de consumo.",
+    info: "Gobernanza de catálogos con alta densidad de variantes. Matching por EAN y SKU interno.",
   },
   {
     icon: House,
     name: "Hogar",
     sub: "Hogar y decoración",
-    info: "Seguimiento de precios y disponibilidad en hogar y decoración.",
+    info: "Control de stock, precio y cumplimiento de canal en catálogos de hogar con múltiples proveedores.",
   },
   {
     icon: Shirt,
     name: "Moda",
     sub: "Ropa, calzado y accesorios",
-    info: "Control de precios y MAP en indumentaria, calzado y accesorios.",
+    info: "Matching por SKU interno en catálogos con alta variabilidad de talle, color y modelo.",
   },
   {
     icon: Dumbbell,
     name: "Deportes",
     sub: "Deportes y bienestar",
-    info: "Precios y promociones en artículos deportivos y de bienestar.",
+    info: "Gobernanza de catálogo en temporadas de alta demanda con control de stock y precio.",
   },
   {
     icon: Bolt,
     name: "Industria",
     sub: "Insumos industriales / B2B",
-    info: "Insumos B2B: precios de referencia y catálogos de proveedores.",
+    info: "Conciliación de catálogos B2B con ERP corporativo y múltiples cuentas de marketplace.",
   },
   {
     icon: Brush,
     name: "Belleza",
     sub: "Cosmética y belleza",
-    info: "Detección de resellers y control de precios en cosmética.",
+    info: "Control de PVP y detección de resellers no autorizados. Gobernanza de marca en cosmética.",
   },
   {
     icon: Cable,
     name: "Electro",
     sub: "Electrodomésticos",
-    info: "Línea blanca y electro: precios, cuotas y financiación.",
+    info: "Matching de línea blanca con múltiples cuentas y control de financiación por canal.",
   },
   {
     icon: Shapes,
     name: "Niños",
     sub: "Entretenimiento infantil",
-    info: "Juguetería y entretenimiento: precios y temporadas clave.",
+    info: "Gobernanza de catálogo en picos de demanda estacional con control de stock y precio.",
   },
   {
     icon: Building,
     name: "Inmobiliaria",
     sub: "Casas, deptos, etc.",
-    info: "Comparativa de listados y precios de mercado por zona.",
+    info: "Comparativa de listados y análisis de mercado por zona y tipología de propiedad.",
   },
 ];
 
@@ -104,9 +104,9 @@ export default function Industries() {
 
       <div className="mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow="Casos de aplicación"
-          title="¿Dónde aplica MetricFlow?"
-          description="Nuestra solución se adapta a múltiples industrias y sectores. Desde retail hasta e-commerce especializado, MetricFlow potencia tu estrategia de precios."
+          eyebrow="Sectores que operamos"
+          title="Catálogos complejos en cualquier industria"
+          description="El Doble Motor de Matching se adapta a cualquier estructura de SKU, ERP y canal. Si operás con más de 1.500 SKUs activos en marketplaces, MetricFlow es para vos."
           className="mb-16"
         />
 
@@ -141,12 +141,12 @@ export default function Industries() {
         </div>
 
         <div className="mt-12 text-center">
-          <p className="mb-3 text-slate-400">¿No encuentras tu industria?</p>
+          <p className="mb-3 text-slate-400">¿Tu catálogo tiene más de 1.500 SKUs activos?</p>
           <a
             href="/#contact"
             className="font-semibold text-brand-300 underline-offset-4 transition-colors hover:text-brand-200 hover:underline"
           >
-            Contáctanos para una solución personalizada
+            Agendá un análisis de catálogo sin costo
           </a>
         </div>
       </div>

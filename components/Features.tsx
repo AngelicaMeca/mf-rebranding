@@ -1,8 +1,8 @@
 import {
-  TrendingUp,
-  Bell,
-  Filter,
-  Timer,
+  ScanSearch,
+  AlertTriangle,
+  GitMerge,
+  BarChart2,
   Zap,
   CircleCheck,
   type LucideIcon,
@@ -17,74 +17,74 @@ type Feature = {
 
 const FEATURES: Feature[] = [
   {
-    icon: TrendingUp,
-    title: "Seguimiento de precios",
+    icon: ScanSearch,
+    title: "Doble Motor de Matching",
     description:
-      "Monitorea y compara los precios de tus competidores en tiempo real, detectando cambios al instante.",
+      "Identificación automática de productos idénticos en el mercado, más consolidación manual por SKU interno de tu ERP. El 100% de precisión que un sistema corporativo exige.",
   },
   {
-    icon: Bell,
-    title: "Alertas automatizadas",
+    icon: AlertTriangle,
+    title: "Detección de Buy Box",
     description:
-      "Recibe notificaciones inmediatas cuando tus competidores cambien sus precios o disponibilidad.",
+      "Detectá guerras de Buy Box antes de que erosionen tu margen. Sabés cuándo actuar, no cuando el daño ya está hecho.",
   },
   {
-    icon: Filter,
-    title: "Filtros avanzados",
+    icon: GitMerge,
+    title: "Conciliación ERP-marketplace",
     description:
-      "Herramientas de filtrado sofisticadas para segmentar y analizar datos según criterios de tu negocio.",
+      "Tu ERP dice una cosa y el marketplace muestra otra. MetricFlow te dice cuál es la verdad y qué significa para tu operación.",
   },
   {
-    icon: Timer,
-    title: "Histórico de precios",
+    icon: BarChart2,
+    title: "Criterio, no alertas sueltas",
     description:
-      "Analiza tendencias y toma decisiones informadas sobre tus estrategias de pricing.",
+      "No un tablero más: el contexto que necesitás para que cada decisión de precio sea defendible ante tu equipo.",
   },
   {
     icon: Zap,
-    title: "Repricing dinámico",
+    title: "Repricing con criterio",
     description:
-      "Ajusta automáticamente tus precios basándote en reglas personalizadas y datos del mercado.",
+      "Ajustá precios con reglas basadas en tu catálogo real conciliado, no en datos que envejecen en horas.",
   },
   {
     icon: CircleCheck,
-    title: "Reportes detallados",
+    title: "Control de marca hacia afuera",
     description:
-      "Genera reportes completos con métricas clave y visualizaciones para mejores decisiones.",
+      "Quién vende tu marca, a qué precio y en qué condiciones. Visibilidad total sobre tu red de distribución.",
   },
 ];
 
 const VALUES = [
   {
-    title: "Seguimiento continuo sin esfuerzo",
-    description: "Monitorización automática 24/7 sin intervención manual.",
+    title: "Catálogo conciliado",
+    description: "El Doble Motor identifica idénticos y consolida por SKU interno. Precisión total, sin analistas cruzando planillas.",
   },
   {
-    title: "Datos precisos y confiables",
-    description: "Información verificada y actualizada en tiempo real.",
+    title: "Datos listos para decidir",
+    description: "No un tablero más: la información que necesitás hoy, en el momento en que la necesitás.",
   },
   {
-    title: "Integración sencilla",
-    description: "Conéctate con tus sistemas existentes mediante API.",
+    title: "Matching + criterio = control",
+    description: "Detectás el movimiento, entendés su impacto en tu margen y reaccionás con anticipación.",
   },
 ];
 
 const CAPABILITIES = [
   {
-    title: "Monitoreo de marketplaces",
-    description: "Seguimiento de catálogos en Mercado Libre y otros marketplaces.",
+    title: "Marketplaces y canales conectados",
+    description: "Seguimiento y conciliación de catálogos en todos tus canales de marketplace.",
   },
   {
-    title: "Monitoreo de e-commerce",
-    description: "Tienda Nube, VTEX, WooCommerce, Shopify y plataformas propias.",
+    title: "E-commerce propio",
+    description: "VTEX, Shopify, Tiendanube y plataformas propias, integradas a tu ERP.",
   },
   {
-    title: "Precios, promociones y stock",
-    description: "Seguimiento de precios, promociones, disponibilidad y vendedores.",
+    title: "Stock, precio y cumplimiento de canal",
+    description: "Visibilidad en tiempo real sobre cada variación de tu catálogo activo.",
   },
   {
-    title: "Protección de marca",
-    description: "Detección de sellers no autorizados e incumplimientos de precio.",
+    title: "Distribución y control de marca",
+    description: "Quién vende tu marca, a qué precio y si cumple tus políticas de canal.",
   },
 ];
 
@@ -97,14 +97,14 @@ export default function Features() {
       <FluidBackgroundSoft />
       <div className="mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow="Monitorización de precios"
+          eyebrow="Gobernanza de catálogo"
           title={
             <>
-              Obtén ventaja competitiva con{" "}
-              <span className="text-gradient">datos precisos</span>
+              Monitorear precios no es{" "}
+              <span className="text-gradient">gobernar tu catálogo</span>
             </>
           }
-          description="Nuestra plataforma te proporciona todas las herramientas necesarias para optimizar tu estrategia de precios en tiempo real."
+          description="El Doble Motor de Matching identifica productos idénticos en el mercado y los consolida por SKU interno de tu ERP. Precisión total en stock, precio y cumplimiento de canal."
           className="mb-16"
         />
 
@@ -126,7 +126,7 @@ export default function Features() {
         {/* Panel: valores + impacto medible */}
         <div className="glass-strong mt-12 grid gap-10 rounded-3xl p-8 lg:grid-cols-2 lg:p-12">
           <div>
-            <h3 className="mb-6 text-2xl font-bold text-white">Principales valores</h3>
+            <h3 className="mb-6 text-2xl font-bold text-white">Lo que entregamos</h3>
             <ul className="space-y-5">
               {VALUES.map((v) => (
                 <li key={v.title} className="flex items-start gap-3">
@@ -140,7 +140,7 @@ export default function Features() {
             </ul>
           </div>
           <div className="flex flex-col gap-4">
-            <h3 className="mb-2 text-2xl font-bold text-white">Qué monitoreamos</h3>
+            <h3 className="mb-2 text-2xl font-bold text-white">Qué gobernamos</h3>
             {CAPABILITIES.map((c) => (
               <div key={c.title} className="glass rounded-2xl p-5">
                 <p className="font-semibold text-white">{c.title}</p>
