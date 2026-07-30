@@ -197,7 +197,6 @@ export default async function ArticlePage({
           </section>
         )}
 
-        <CTA />
       </main>
       <Footer />
     </>
