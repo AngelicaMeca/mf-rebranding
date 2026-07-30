@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import {
   ScanSearch,
   AlertTriangle,
@@ -8,6 +9,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import SectionHeading from "./SectionHeading";
+import MagicBento from "./MagicBento";
+import ShinyText from "./ShinyText";
 
 type Feature = {
   icon: LucideIcon;
@@ -99,29 +102,42 @@ export default function Features() {
         <SectionHeading
           eyebrow="Gobernanza de catálogo"
           title={
-            <>
-              Monitorear precios no es{" "}
-              <span className="text-gradient">gobernar tu catálogo</span>
-            </>
+            <ShinyText
+              text={
+                <>
+                  Monitorear precios no es{" "}
+                  <span className="text-gradient">gobernar tu catálogo</span>
+                </>
+              }
+              color="#ffffff"
+              shineColor="#67e8f9"
+              speed={3}
+            />
           }
           description="El Doble Motor de Matching identifica productos idénticos en el mercado y los consolida por SKU interno de tu ERP. Precisión total en stock, precio y cumplimiento de canal."
           className="mb-16"
         />
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <MagicBento
+          glowColor="167, 139, 250"
+          spotlightRadius={300}
+          particleCount={10}
+          enableTilt
+        >
           {FEATURES.map(({ icon: Icon, title, description }) => (
-            <article
-              key={title}
-              className="glass card-hover group rounded-2xl p-6"
-            >
-              <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-brand-400/10 text-brand-300 transition-colors group-hover:bg-brand-400/20">
-                <Icon className="h-6 w-6" />
+            <Fragment key={title}>
+              <div className="magic-bento-card__header">
+                <div className="magic-bento-card__icon">
+                  <Icon className="h-6 w-6" />
+                </div>
               </div>
-              <h3 className="mb-2 text-lg font-semibold text-white">{title}</h3>
-              <p className="text-sm leading-relaxed text-slate-400">{description}</p>
-            </article>
+              <div className="magic-bento-card__content">
+                <h3 className="magic-bento-card__title">{title}</h3>
+                <p className="magic-bento-card__description">{description}</p>
+              </div>
+            </Fragment>
           ))}
-        </div>
+        </MagicBento>
 
         {/* Panel: valores + impacto medible */}
         <div className="glass-strong mt-12 grid gap-10 rounded-3xl p-8 lg:grid-cols-2 lg:p-12">
@@ -141,12 +157,22 @@ export default function Features() {
           </div>
           <div className="flex flex-col gap-4">
             <h3 className="mb-2 text-2xl font-bold text-white">Qué gobernamos</h3>
-            {CAPABILITIES.map((c) => (
-              <div key={c.title} className="glass rounded-2xl p-5">
-                <p className="font-semibold text-white">{c.title}</p>
-                <p className="mt-1 text-sm text-slate-400">{c.description}</p>
-              </div>
-            ))}
+            <MagicBento
+              gridClassName="flex flex-col gap-4"
+              glowColor="167, 139, 250"
+              spotlightRadius={220}
+              particleCount={6}
+              enableTilt
+            >
+              {CAPABILITIES.map((c) => (
+                <div key={c.title} className="magic-bento-card--compact">
+                  <div className="magic-bento-card__content">
+                    <h4 className="magic-bento-card__title">{c.title}</h4>
+                    <p className="magic-bento-card__description">{c.description}</p>
+                  </div>
+                </div>
+              ))}
+            </MagicBento>
           </div>
         </div>
       </div>

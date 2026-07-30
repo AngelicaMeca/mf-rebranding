@@ -4,6 +4,8 @@ import { useState, type FormEvent } from "react";
 import { Mail, Phone, Building2, Send, CircleCheck } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import Button from "./Button";
+import ShinyText from "./ShinyText";
+import MagicBento from "./MagicBento";
 
 const INFO = [
   { icon: Mail, label: "Email", value: "info@getmetricflow.com", href: "mailto:info@getmetricflow.com" },
@@ -31,7 +33,18 @@ export default function Contact() {
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="Análisis de catálogo"
-          title="Ver tu catálogo real"
+          title={
+            <ShinyText
+              text={
+                <>
+                  Ver tu <span className="text-gradient">catálogo real</span>
+                </>
+              }
+              color="#ffffff"
+              shineColor="#67e8f9"
+              speed={3}
+            />
+          }
           description="El primer paso no es una demo de funciones. Es un análisis de tu catálogo real: qué está pasando entre tu ERP y el mercado hoy. Sin costo, sin compromiso."
           className="mb-16"
         />
@@ -39,26 +52,33 @@ export default function Contact() {
         <div className="grid gap-10 lg:grid-cols-5">
           {/* Información */}
           <div className="flex flex-col gap-6 lg:col-span-2">
-            {INFO.map(({ icon: Icon, label, value, href }) => {
-              const Wrapper = href ? "a" : "div";
-              return (
-                <Wrapper
-                  key={label}
-                  {...(href ? { href } : {})}
-                  className={`glass flex items-center gap-4 rounded-2xl p-5${
-                    href ? " transition-colors hover:border-brand-400/40" : ""
-                  }`}
-                >
-                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-400/10 text-brand-300">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <p className="text-xs uppercase tracking-wide text-slate-500">{label}</p>
-                    <p className="font-semibold text-white">{value}</p>
-                  </div>
-                </Wrapper>
-              );
-            })}
+            <MagicBento
+              gridClassName="flex flex-col gap-6"
+              glowColor="167, 139, 250"
+              spotlightRadius={200}
+              particleCount={5}
+            >
+              {INFO.map(({ icon: Icon, label, value, href }) => {
+                const Wrapper = href ? "a" : "div";
+                return (
+                  <Wrapper
+                    key={label}
+                    {...(href ? { href } : {})}
+                    className="magic-bento-card--compact"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-400/10 text-brand-300">
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <div>
+                        <p className="text-xs uppercase tracking-wide text-slate-500">{label}</p>
+                        <p className="font-semibold text-white">{value}</p>
+                      </div>
+                    </div>
+                  </Wrapper>
+                );
+              })}
+            </MagicBento>
             <div className="glass rounded-2xl p-6">
               <p className="text-sm leading-relaxed text-slate-400">
                 Respondemos en menos de 24 horas hábiles. Cuantos más SKUs activos

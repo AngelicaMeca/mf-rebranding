@@ -1,5 +1,6 @@
 import { Shield, TriangleAlert, Eye, type LucideIcon } from "lucide-react";
 import FluidBackground from "./FluidBackground";
+import ShinyText from "./ShinyText";
 
 type Pillar = { icon: LucideIcon; title: string; description: string };
 
@@ -57,8 +58,17 @@ export default function Protection() {
             Control de marca hacia afuera
           </span>
           <h2 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Quién vende tu marca también{" "}
-            <span className="text-gradient">es tu catálogo</span>
+            <ShinyText
+              text={
+                <>
+                  Quién vende tu marca también{" "}
+                  <span className="text-gradient">es tu catálogo</span>
+                </>
+              }
+              color="#ffffff"
+              shineColor="#67e8f9"
+              speed={3}
+            />
           </h2>
           <p className="mt-4 max-w-xl text-lg text-slate-400">
             Gobernanza de catálogo hacia adentro —matching, stock, precio— y control de

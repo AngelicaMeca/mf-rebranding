@@ -14,6 +14,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import SectionHeading from "./SectionHeading";
+import MagicBento from "./MagicBento";
+import ShinyText from "./ShinyText";
 
 type Industry = { icon: LucideIcon; name: string; sub: string; info: string };
 
@@ -105,16 +107,35 @@ export default function Industries() {
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="Sectores que operamos"
-          title="Catálogos complejos en cualquier industria"
+          title={
+            <ShinyText
+              text={
+                <>
+                  Catálogos complejos en{" "}
+                  <span className="text-gradient">cualquier industria</span>
+                </>
+              }
+              color="#ffffff"
+              shineColor="#67e8f9"
+              speed={3}
+            />
+          }
           description="El Doble Motor de Matching se adapta a cualquier estructura de SKU, ERP y canal. Si operás con más de 1.500 SKUs activos en marketplaces, MetricFlow es para vos."
           className="mb-16"
         />
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+        <MagicBento
+          gridClassName="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"
+          glowColor="167, 139, 250"
+          spotlightRadius={220}
+          particleCount={6}
+          enableTilt={false}
+          enableMagnetism={false}
+        >
           {INDUSTRIES.map(({ icon: Icon, name, sub, info }) => (
             <div
               key={name}
-              className="flip-card group h-44 cursor-pointer"
+              className="flip-card group h-44 cursor-pointer rounded-2xl"
               tabIndex={0}
               role="button"
               aria-label={`${name}: ${info}`}
@@ -138,7 +159,7 @@ export default function Industries() {
               </div>
             </div>
           ))}
-        </div>
+        </MagicBento>
 
         <div className="mt-12 text-center">
           <p className="mb-3 text-slate-400">¿Tu catálogo tiene más de 1.500 SKUs activos?</p>

@@ -6,10 +6,7 @@ const SITE_URL = "https://getmetricflow.com";
 /** Rutas estáticas de la web. */
 const STATIC_ROUTES = [
   "/",
-  "/monitorizacion",
   "/repricing-dinamico",
-  "/proteccion-de-marca",
-  "/industrias",
   "/contacto",
   "/blog",
 ];

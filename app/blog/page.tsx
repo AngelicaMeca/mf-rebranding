@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import BlogList from "@/components/BlogList";
 import CTA from "@/components/CTA";
+import ShinyText from "@/components/ShinyText";
 import { getArticles, getCategories } from "@/lib/strapi";
 
 export const metadata: Metadata = {
@@ -26,9 +27,16 @@ export default async function BlogPage() {
         <PageHeader
           eyebrow="Noticias"
           title={
-            <>
-              El blog de <span className="text-gradient">MetricFlow</span>
-            </>
+            <ShinyText
+              text={
+                <>
+                  El blog de <span className="text-gradient">MetricFlow</span>
+                </>
+              }
+              color="#ffffff"
+              shineColor="#67e8f9"
+              speed={3}
+            />
           }
           description="Artículos, guías y tendencias sobre pricing inteligente y monitorización de precios."
           breadcrumbs={[{ label: "Blog" }]}

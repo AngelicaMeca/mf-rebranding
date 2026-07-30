@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Button from "./Button";
 import FluidBackground from "./FluidBackground";
 import LiquidEther from "./LiquidEther";
+import ShinyText from "./ShinyText";
 
 const CLIENTS = ["Gilera", "Todo Música", "Opening Digital"];
 
@@ -58,8 +59,17 @@ export default function Hero() {
           </span>
 
           <h1 className="max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            La pieza que le falta a tu ERP para{" "}
-            <span className="text-gradient">dominar tu operación en marketplaces</span>
+            <ShinyText
+              text={
+                <>
+                  La pieza que le falta a tu ERP para{" "}
+                  <span className="text-gradient">dominar tu operación en marketplaces</span>
+                </>
+              }
+              color="#ffffff"
+              shineColor="#67e8f9"
+              speed={3}
+            />
           </h1>
 
           <p className="max-w-xl text-lg leading-relaxed text-slate-400">

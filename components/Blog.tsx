@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import Button from "./Button";
 import ArticleCard from "./ArticleCard";
+import ShinyText from "./ShinyText";
 import { getArticles } from "@/lib/strapi";
 
 /**
@@ -16,7 +17,14 @@ export default async function Blog() {
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="Noticias"
-          title="Blog"
+          title={
+            <ShinyText
+              text={<span className="text-gradient">Blog</span>}
+              color="#ffffff"
+              shineColor="#67e8f9"
+              speed={3}
+            />
+          }
           description="Artículos, guías y tendencias sobre pricing inteligente y monitorización de precios."
           className="mb-16"
         />

@@ -11,6 +11,7 @@ import AuthorCard from "@/components/AuthorCard";
 import TableOfContents from "@/components/TableOfContents";
 import CTA from "@/components/CTA";
 import FluidBackground from "@/components/FluidBackground";
+import ShinyText from "@/components/ShinyText";
 import {
   getArticle,
   getArticles,
@@ -101,7 +102,7 @@ export default async function ArticlePage({
             )}
 
             <h1 className="mt-5 text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl">
-              {article.title}
+              <ShinyText text={article.title} color="#ffffff" shineColor="#67e8f9" speed={3} />
             </h1>
 
             {article.description && (

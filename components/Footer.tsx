@@ -5,9 +5,9 @@ const COLUMNS = [
   {
     title: "Producto",
     links: [
-      { label: "Gobernanza de catálogo", href: "/monitorizacion" },
-      { label: "Protección de marca", href: "/proteccion-de-marca" },
-      { label: "Industrias", href: "/industrias" },
+      { label: "Gobernanza de catálogo", href: "/#features" },
+      { label: "Protección de marca", href: "/#protection" },
+      { label: "Industrias", href: "/#industries" },
       { label: "Doble Motor de Matching", href: "/repricing-dinamico" },
     ],
   },

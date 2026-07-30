@@ -12,6 +12,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import CTA from "@/components/CTA";
+import ShinyText from "@/components/ShinyText";
 
 export const metadata: Metadata = {
   title: "Repricing dinámico — MetricFlow",
@@ -84,9 +85,16 @@ export default function RepricingPage() {
         <PageHeader
           eyebrow="Repricing dinámico"
           title={
-            <>
-              Precios que se ajustan <span className="text-gradient">solos</span>
-            </>
+            <ShinyText
+              text={
+                <>
+                  Precios que se ajustan <span className="text-gradient">solos</span>
+                </>
+              }
+              color="#ffffff"
+              shineColor="#67e8f9"
+              speed={3}
+            />
           }
           description="Automatiza tu pricing con reglas personalizadas y datos del mercado en tiempo real. Como tener un analista trabajando 24/7, sin sacrificar márgenes."
           breadcrumbs={[{ label: "Repricing dinámico" }]}

@@ -1,0 +1,292 @@
+:root {
+  --color-1: #67e8f9;
+  --color-2: #a78bfa;
+  --color-3: #6366f1;
+  --color-4: #ffffff;
+  --linear-ease: linear(
+    0,
+    0.068,
+    0.19 2.7%,
+    0.804 8.1%,
+    1.037,
+    1.199 13.2%,
+    1.245,
+    1.27 15.8%,
+    1.274,
+    1.272 17.4%,
+    1.249 19.1%,
+    0.996 28%,
+    0.949,
+    0.928 33.3%,
+    0.926,
+    0.933 36.8%,
+    1.001 45.6%,
+    1.013,
+    1.019 50.8%,
+    1.018 54.4%,
+    1 63.1%,
+    0.995 68%,
+    1.001 85%,
+    1
+  );
+}
+
+.gooey-nav-container {
+  position: relative;
+  /* isolation:isolate + fondo propio le dan al truco de mix-blend-mode
+     (usado por .effect.filter para "esconder" su cuadrado negro) contra
+     qué mezclarse de forma confiable, en vez de mezclarse contra lo que
+     haya detrás del navbar transparente (el canvas WebGL del Hero, contra
+     el que el navegador no logra mezclar bien). El cuadrado de .effect.filter
+     además se extiende ~75px más allá del pill (necesario para el efecto
+     de partículas) — mucho más grande que este contenedor, así que
+     overflow:hidden recorta cualquier parte que se salga de sus límites:
+     así queda garantizado que nunca se vea, sin depender de que el blend
+     sea perfecto en todo ese margen. */
+  isolation: isolate;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 100vw;
+  padding: 0.25rem;
+}
+
+.gooey-nav-container nav {
+  display: flex;
+  position: relative;
+  transform: translate3d(0, 0, 0.01px);
+}
+
+.gooey-nav-container nav ul {
+  display: flex;
+  gap: 0.5em;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  z-index: 3;
+  color: rgba(203, 213, 225, 0.9);
+}
+
+.gooey-nav-container nav ul li {
+  border-radius: 100vw;
+  position: relative;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+  box-shadow: 0 0 0.5px 1.5px transparent;
+  color: rgba(203, 213, 225, 0.9);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.gooey-nav-container nav ul li:not(.active):hover {
+  color: #67e8f9;
+}
+
+.gooey-nav-container nav ul li a {
+  display: inline-block;
+  padding: 0.6em 1em;
+}
+
+.gooey-nav-container nav ul li:focus-within:has(:focus-visible) {
+  box-shadow: 0 0 0.5px 1.5px #67e8f9;
+}
+
+.gooey-nav-container nav ul li::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 100vw;
+  background: linear-gradient(90deg, #a78bfa, #4f46e5);
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.3s ease;
+  z-index: -1;
+}
+
+.gooey-nav-container nav ul li.active {
+  color: #05070f;
+  font-weight: 600;
+}
+
+.gooey-nav-container nav ul li.active::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gooey-nav-container .effect {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 1;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.gooey-nav-container .effect.text {
+  /* Esta capa copia el texto del link activo y lo posiciona exactamente
+     encima del <li> real (mismo tamaño/posición) — al quedar siempre
+     visible (la base .effect tiene opacity:1 y esta clase nunca la
+     desvanece) se veía como letras superpuestas/fantasma sobre el texto
+     real. Como el texto real del <li> ya se ve bien por sí solo, esta
+     copia se oculta del todo. */
+  opacity: 0;
+  color: rgba(203, 213, 225, 0.9);
+  transition: color 0.3s ease;
+}
+
+.gooey-nav-container .effect.text.active {
+  color: #05070f;
+}
+
+.gooey-nav-container .effect.filter {
+  filter: blur(7px) contrast(100) blur(0);
+  mix-blend-mode: lighten;
+}
+
+.gooey-nav-container .effect.filter::before {
+  content: '';
+  position: absolute;
+  inset: -75px;
+  z-index: -2;
+  /* Tiene que ser negro puro (no un tono oscuro de marca): el truco de
+     mix-blend-mode:lighten en .effect.filter solo vuelve invisible este
+     fondo si es exactamente rgb(0,0,0); cualquier otro valor deja un
+     recuadro visible. */
+  background: black;
+}
+
+.gooey-nav-container .effect.filter::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Sólido, no degradé: este blob pasa por contrast(100), que empuja cada
+     canal de color al extremo (0 o 1) por separado. Un degradé violeta→índigo
+     genera una franja rosa/magenta como artefacto justo donde el canal rojo
+     cruza el 50% — por eso la "mancha". Blanco sólido no tiene ese problema
+     (el pill final ya se ve violeta gracias a nav ul li.active::after, que
+     no pasa por este filtro). */
+  background: white;
+  transform: scale(0);
+  opacity: 0;
+  z-index: -1;
+  border-radius: 100vw;
+}
+
+/* El blob blanco (necesario para que el filtro contrast(100) no genere
+   artefactos de color) aparece durante la transición y después se
+   desvanece — así queda a la vista el pill violeta real de
+   nav ul li.active::after, que no pasa por el filtro y sí puede llevar el
+   degradé de marca. Sin este fade-out el blob se queda fijo encima para
+   siempre (animation: ... both), tapando el pill violeta de forma
+   permanente. */
+.gooey-nav-container .effect.active::after {
+  animation: pill 0.3s ease forwards;
+}
+
+@keyframes pill {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.particle,
+.point {
+  display: block;
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 100%;
+  transform-origin: center;
+}
+
+.particle {
+  --time: 5s;
+  position: absolute;
+  top: calc(50% - 8px);
+  left: calc(50% - 8px);
+  /* forwards: sin esto, al terminar la animación el navegador vuelve la
+     partícula a su estilo base (opacity:1, sin transform) hasta que el JS
+     la saca del DOM — eso se veía como una mancha de color pegada al pill. */
+  animation: particle calc(var(--time)) ease 1 -350ms forwards;
+}
+
+.point {
+  background: var(--color);
+  opacity: 1;
+  animation: point calc(var(--time)) ease 1 -350ms forwards;
+}
+
+@keyframes particle {
+  0% {
+    transform: rotate(0deg) translate(calc(var(--start-x)), calc(var(--start-y)));
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+
+  70% {
+    transform: rotate(calc(var(--rotate) * 0.5)) translate(calc(var(--end-x) * 1.2), calc(var(--end-y) * 1.2));
+    opacity: 1;
+    animation-timing-function: ease;
+  }
+
+  85% {
+    transform: rotate(calc(var(--rotate) * 0.66)) translate(calc(var(--end-x)), calc(var(--end-y)));
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotate(calc(var(--rotate) * 1.2)) translate(calc(var(--end-x) * 0.5), calc(var(--end-y) * 0.5));
+    opacity: 1;
+  }
+}
+
+@keyframes point {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+
+  25% {
+    transform: scale(calc(var(--scale) * 0.25));
+  }
+
+  38% {
+    opacity: 1;
+  }
+
+  65% {
+    transform: scale(var(--scale));
+    opacity: 1;
+    animation-timing-function: ease;
+  }
+
+  85% {
+    transform: scale(var(--scale));
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}

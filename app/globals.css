@@ -165,6 +165,26 @@ body {
   transform: rotateY(180deg);
 }
 
+/* Cuando una flip-card además lleva los efectos de MagicBento (spotlight,
+   glow de borde, partículas), se anula la geometría propia de
+   .magic-bento-card (fondo, padding, hover-lift) para que el diseño de la
+   tarjeta flip no cambie — solo se agregan los efectos de hover encima. */
+.magic-bento-card.flip-card {
+  background: none;
+  padding: 0;
+  min-height: 0;
+  border: none;
+  box-shadow: none;
+  /* !important porque ParticleCard fuerza overflow:hidden inline; acá se
+     necesita visible para que el giro 3D de la flip-card no se recorte. */
+  overflow: visible !important;
+}
+
+.magic-bento-card.flip-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
 /* Scrollbar acorde a la marca */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--color-canvas); }

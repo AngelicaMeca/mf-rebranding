@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import Contact from "@/components/Contact";
+import ShinyText from "@/components/ShinyText";
 
 export const metadata: Metadata = {
   title: "Contacto — MetricFlow",
@@ -19,9 +20,16 @@ export default function ContactoPage() {
         <PageHeader
           eyebrow="Contacto"
           title={
-            <>
-              Hablemos de tu <span className="text-gradient">estrategia de precios</span>
-            </>
+            <ShinyText
+              text={
+                <>
+                  Hablemos de tu <span className="text-gradient">estrategia de precios</span>
+                </>
+              }
+              color="#ffffff"
+              shineColor="#67e8f9"
+              speed={3}
+            />
           }
           description="¿Tienes preguntas? Nuestro equipo está listo para ayudarte. Respondemos en menos de 24 horas hábiles."
           breadcrumbs={[{ label: "Contacto" }]}
